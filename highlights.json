@@ -1,7 +1,26 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-30T00:06:51Z",
+  "generatedAt": "2026-12-01T00:07:02Z",
   "matches": [
+    {
+      "competition": "la-liga",
+      "home": "Espanyol",
+      "away": "Getafe",
+      "scoreHome": 0,
+      "scoreAway": 0,
+      "matchDate": "2026-11-30T20:00:00Z",
+      "espnEventId": "401882792",
+      "sources": [
+        {
+          "kind": "espn-mp4",
+          "ref": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1130/a2d8e485-e1d7-4a25-8ef6-632d2b616daf/a2d8e485-e1d7-4a25-8ef6-632d2b616daf.mp4",
+          "label": "ESPN",
+          "official": true,
+          "durationSec": 68,
+          "addedAt": "2026-12-01T00:02:48Z"
+        }
+      ]
+    },
     {
       "competition": "la-liga",
       "home": "Real Sociedad",
@@ -64,6 +83,14 @@
           "official": false,
           "durationSec": null,
           "addedAt": "2026-11-30T00:01:59Z"
+        },
+        {
+          "kind": "youtube",
+          "ref": "GFT1zUDwTAU",
+          "label": "CROATBALL",
+          "official": false,
+          "durationSec": null,
+          "addedAt": "2026-12-01T00:02:08Z"
         }
       ]
     },
@@ -110,6 +137,14 @@
           "official": false,
           "durationSec": null,
           "addedAt": "2026-11-30T00:00:22Z"
+        },
+        {
+          "kind": "youtube",
+          "ref": "oBdLuqbnzqs",
+          "label": "Newcastle United",
+          "official": false,
+          "durationSec": null,
+          "addedAt": "2026-12-01T00:00:32Z"
         }
       ]
     },
@@ -191,6 +226,14 @@
           "official": false,
           "durationSec": null,
           "addedAt": "2026-11-30T00:01:33Z"
+        },
+        {
+          "kind": "youtube",
+          "ref": "-maE2V49pIU",
+          "label": "Tottenham Hotspur",
+          "official": false,
+          "durationSec": null,
+          "addedAt": "2026-12-01T00:01:37Z"
         }
       ]
     },
@@ -237,6 +280,14 @@
           "official": false,
           "durationSec": null,
           "addedAt": "2026-11-30T00:00:11Z"
+        },
+        {
+          "kind": "youtube",
+          "ref": "_-D10_K4-AA",
+          "label": "Liverpool FC",
+          "official": false,
+          "durationSec": null,
+          "addedAt": "2026-12-01T00:00:24Z"
         }
       ]
     },
@@ -981,76 +1032,6 @@
       "matchDate": "2026-11-24T17:45:00Z",
       "espnEventId": "401915300",
       "sources": []
-    },
-    {
-      "competition": "premier-league",
-      "home": "Brentford",
-      "away": "Everton",
-      "scoreHome": 4,
-      "scoreAway": 0,
-      "matchDate": "2026-11-23T20:00:00Z",
-      "espnEventId": "401879237",
-      "sources": [
-        {
-          "kind": "youtube",
-          "ref": "NZDyGQNYBRU",
-          "label": "USA Sports",
-          "official": false,
-          "durationSec": null,
-          "addedAt": "2026-11-23T22:38:28Z"
-        },
-        {
-          "kind": "youtube",
-          "ref": "rjZthGDG1Vs",
-          "label": "Goal Rush TV",
-          "official": false,
-          "durationSec": null,
-          "addedAt": "2026-11-23T22:38:31Z"
-        },
-        {
-          "kind": "youtube",
-          "ref": "amHGzfq9DCw",
-          "label": "NBC Sports",
-          "official": true,
-          "durationSec": null,
-          "addedAt": "2026-11-23T23:08:32Z"
-        },
-        {
-          "kind": "youtube",
-          "ref": "VQq8IoHTYmk",
-          "label": "Everton Football Club",
-          "official": false,
-          "durationSec": null,
-          "addedAt": "2026-11-24T00:38:53Z"
-        },
-        {
-          "kind": "youtube",
-          "ref": "wiQR6Nx28ik",
-          "label": "Brentford Football Club",
-          "official": false,
-          "durationSec": null,
-          "addedAt": "2026-11-26T00:00:18Z"
-        }
-      ]
-    },
-    {
-      "competition": "la-liga",
-      "home": "Levante",
-      "away": "Elche",
-      "scoreHome": 1,
-      "scoreAway": 1,
-      "matchDate": "2026-11-23T20:00:00Z",
-      "espnEventId": "401882802",
-      "sources": [
-        {
-          "kind": "espn-mp4",
-          "ref": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1123/2604c537-9eeb-47e5-a1d1-f8c889360f1a/2604c537-9eeb-47e5-a1d1-f8c889360f1a.mp4",
-          "label": "ESPN",
-          "official": true,
-          "durationSec": 70,
-          "addedAt": "2026-11-23T22:09:21Z"
-        }
-      ]
     }
   ]
 }
