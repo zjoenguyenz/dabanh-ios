@@ -1,7 +1,17 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-01T00:07:02Z",
+  "generatedAt": "2026-12-02T00:05:52Z",
   "matches": [
+    {
+      "competition": "premier-league",
+      "home": "Coventry City",
+      "away": "Ipswich Town",
+      "scoreHome": 2,
+      "scoreAway": 0,
+      "matchDate": "2026-12-01T20:00:00Z",
+      "espnEventId": "401879221",
+      "sources": []
+    },
     {
       "competition": "la-liga",
       "home": "Espanyol",
@@ -941,96 +951,6 @@
       "scoreAway": 1,
       "matchDate": "2026-11-25T17:45:00Z",
       "espnEventId": "401915293",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Arsenal",
-      "away": "Borussia Dortmund",
-      "scoreHome": 1,
-      "scoreAway": 1,
-      "matchDate": "2026-11-24T20:00:00Z",
-      "espnEventId": "401915295",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Como",
-      "away": "AEK Athens",
-      "scoreHome": 1,
-      "scoreAway": 0,
-      "matchDate": "2026-11-24T20:00:00Z",
-      "espnEventId": "401915296",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Feyenoord Rotterdam",
-      "away": "FC Porto",
-      "scoreHome": 0,
-      "scoreAway": 1,
-      "matchDate": "2026-11-24T20:00:00Z",
-      "espnEventId": "401915294",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Manchester City",
-      "away": "Napoli",
-      "scoreHome": 2,
-      "scoreAway": 2,
-      "matchDate": "2026-11-24T20:00:00Z",
-      "espnEventId": "401915379",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "RB Leipzig",
-      "away": "Lens",
-      "scoreHome": 3,
-      "scoreAway": 1,
-      "matchDate": "2026-11-24T20:00:00Z",
-      "espnEventId": "401915299",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Real Madrid",
-      "away": "PSV Eindhoven",
-      "scoreHome": 5,
-      "scoreAway": 1,
-      "matchDate": "2026-11-24T20:00:00Z",
-      "espnEventId": "401915298",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Slovan Bratislava",
-      "away": "Real Betis",
-      "scoreHome": 0,
-      "scoreAway": 2,
-      "matchDate": "2026-11-24T20:00:00Z",
-      "espnEventId": "401915297",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Bodo/Glimt",
-      "away": "LASK Linz",
-      "scoreHome": 1,
-      "scoreAway": 0,
-      "matchDate": "2026-11-24T17:45:00Z",
-      "espnEventId": "401915380",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Galatasaray",
-      "away": "Aston Villa",
-      "scoreHome": 1,
-      "scoreAway": 0,
-      "matchDate": "2026-11-24T17:45:00Z",
-      "espnEventId": "401915300",
       "sources": []
     }
   ]
