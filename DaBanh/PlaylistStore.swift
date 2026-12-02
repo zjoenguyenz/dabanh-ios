@@ -249,6 +249,12 @@ final class PlaylistStore: ObservableObject {
     /// good file — so this link is both fresher and harder to kill
     /// than the origin.
     static let backupPlaylistURL = URL(string: "https://raw.githubusercontent.com/zjoenguyenz/dabanh-playlist/main/tttt.m3u")!
+    /// The owner's own server (bản chuẩn server, 2026-12-01):
+    /// since 1.54 this holds the mirror seat FIRST — it serves the
+    /// same filtered publish as the GitHub mirror, which is demoted
+    /// to the seat's fallback. Plain HTTP, allowed by the DaBanh
+    /// target's single-host ATS exception in project.yml.
+    static let serverPlaylistURL = URL(string: "http://wallydata.duckdns.org:8080/dabanh.m3u")!
     /// group-title the mirror's scraper gives its hot rail.
     static let hotGroupName = "🔥 Hot"
     /// selectedLeague value meaning "the Hot tab" (league rawValues
@@ -660,36 +666,24 @@ final class PlaylistStore: ObservableObject {
             fetching = false
             isLoading = false
         }
-        do {
-            // GitHub mirror first (the primary since 2026-11-13): one
-            // file carries the leagues, the extras and the Hot group.
-            let (data, parsed, text) = try await fetchPlaylist(from: Self.backupPlaylistURL)
-            noteMirrorEN(parsed)
-            // Freshness gate (root cause measured 2026-11-13): a
-            // REACHABLE mirror can still be hours stale — its stamp
-            // read 03:08 VN while the origin already carried 06:37 —
-            // and stale means screens full of long-expired signed
-            // links. When the stamp is older than the threshold,
-            // prefer a fresher origin for the main list; Hot still
-            // comes from the mirror (the origin has no Hot group).
-            if let stamp = UpdatedStamp.parse(text),
-               Date().timeIntervalSince(stamp) > Self.mirrorStaleThreshold,
-               let (odata, oparsed, _) = try? await fetchPlaylist(from: Self.playlistURL) {
-                try? odata.write(to: cacheFileURL, options: .atomic)
-                setData(mergingEN(oparsed))
-                setHot(parsed)
-                statusMessage = "Gương đang chậm — đã dùng nguồn gốc mới hơn."
-                DiagLog.log("playlist",
-                            "mirror stale — origin list preferred, mirror Hot kept")
-            } else {
-                try? data.write(to: mirrorCacheFileURL, options: .atomic)
-                setData(parsed)
-                setHot(parsed)
-            }
-        } catch {
-            // GitHub unreachable: fall back to the origin site before
-            // giving up, and say so on screen when it saves us. The
-            // origin has no Hot group, so the Hot tab keeps its list.
+        // Three-tier cascade (bản chuẩn server, 2026-12-01): the
+        // owner's server holds the mirror seat first, the GitHub
+        // mirror holds the same seat as fallback, and the origin
+        // stays the last resort. Each mirror-seat tier runs the
+        // identical seat logic in serveFromMirrorSeat(_:).
+        var seatServed = await serveFromMirrorSeat(Self.serverPlaylistURL)
+        if seatServed {
+            DiagLog.log("playlist", "server mirror used")
+        } else {
+            DiagLog.log("playlist",
+                        "server unreachable — github mirror used")
+            seatServed = await serveFromMirrorSeat(Self.backupPlaylistURL)
+        }
+        if !seatServed {
+            // Both mirror-seat tiers unreachable: fall back to the
+            // origin site before giving up, and say so on screen
+            // when it saves us. The origin has no Hot group, so the
+            // Hot tab keeps its list.
             do {
                 let (data, parsed, _) = try await fetchPlaylist(from: Self.playlistURL)
                 try? data.write(to: cacheFileURL, options: .atomic)
@@ -713,6 +707,47 @@ final class PlaylistStore: ObservableObject {
         // The state layer rides the playlist refresh (spec §1.6):
         // a full sweep here, the store's own loop polls live.
         Task { await liveStates.refreshNow() }
+    }
+
+    /// One attempt at the mirror seat from `url`. The seat logic is
+    /// identical whichever tier holds the seat (the owner's server
+    /// first, the GitHub mirror as its fallback): fetch the file,
+    /// remember its EN block, write the mirror cache, feed the main
+    /// list and the Hot rail — subject to the SAME 45-minute
+    /// staleness detour to the origin. Returns true when the seat
+    /// served (including via the staleness detour); false when the
+    /// fetch itself failed, so the caller falls through to the next
+    /// tier.
+    private func serveFromMirrorSeat(_ url: URL) async -> Bool {
+        do {
+            // One file carries the leagues, the extras and the Hot group.
+            let (data, parsed, text) = try await fetchPlaylist(from: url)
+            noteMirrorEN(parsed)
+            // Freshness gate (root cause measured 2026-11-13): a
+            // REACHABLE mirror can still be hours stale — its stamp
+            // read 03:08 VN while the origin already carried 06:37 —
+            // and stale means screens full of long-expired signed
+            // links. When the stamp is older than the threshold,
+            // prefer a fresher origin for the main list; Hot still
+            // comes from the mirror (the origin has no Hot group).
+            if let stamp = UpdatedStamp.parse(text),
+               Date().timeIntervalSince(stamp) > Self.mirrorStaleThreshold,
+               let (odata, oparsed, _) = try? await fetchPlaylist(from: Self.playlistURL) {
+                try? odata.write(to: cacheFileURL, options: .atomic)
+                setData(mergingEN(oparsed))
+                setHot(parsed)
+                statusMessage = "Gương đang chậm — đã dùng nguồn gốc mới hơn."
+                DiagLog.log("playlist",
+                            "mirror stale — origin list preferred, mirror Hot kept")
+            } else {
+                try? data.write(to: mirrorCacheFileURL, options: .atomic)
+                setData(parsed)
+                setHot(parsed)
+            }
+            return true
+        } catch {
+            return false
+        }
     }
 
     /// One playlist fetch + validation: the text must decode and parse
