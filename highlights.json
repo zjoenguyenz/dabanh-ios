@@ -1,7 +1,150 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-02T00:05:52Z",
+  "generatedAt": "2026-12-02T23:59:09Z",
   "matches": [
+    {
+      "competition": "la-liga",
+      "home": "Barcelona",
+      "away": "Atlético Madrid",
+      "scoreHome": 2,
+      "scoreAway": 1,
+      "matchDate": "2026-12-02T20:30:00Z",
+      "espnEventId": "401882700",
+      "sources": []
+    },
+    {
+      "competition": "premier-league",
+      "home": "AFC Bournemouth",
+      "away": "Brighton & Hove Albion",
+      "scoreHome": 0,
+      "scoreAway": 0,
+      "matchDate": "2026-12-02T20:15:00Z",
+      "espnEventId": "401879223",
+      "sources": []
+    },
+    {
+      "competition": "premier-league",
+      "home": "Aston Villa",
+      "away": "Everton",
+      "scoreHome": 2,
+      "scoreAway": 1,
+      "matchDate": "2026-12-02T20:15:00Z",
+      "espnEventId": "401878751",
+      "sources": [
+        {
+          "kind": "youtube",
+          "ref": "IAViILHMeNc",
+          "label": "NBC Sports",
+          "official": true,
+          "durationSec": null,
+          "addedAt": "2026-12-02T23:57:11Z"
+        },
+        {
+          "kind": "youtube",
+          "ref": "dtY8KiPJ0ys",
+          "label": "CHEFON FF",
+          "official": false,
+          "durationSec": null,
+          "addedAt": "2026-12-02T23:57:12Z"
+        }
+      ]
+    },
+    {
+      "competition": "premier-league",
+      "home": "Brentford",
+      "away": "Arsenal",
+      "scoreHome": 1,
+      "scoreAway": 1,
+      "matchDate": "2026-12-02T20:15:00Z",
+      "espnEventId": "401878750",
+      "sources": []
+    },
+    {
+      "competition": "premier-league",
+      "home": "Newcastle United",
+      "away": "Manchester United",
+      "scoreHome": 2,
+      "scoreAway": 1,
+      "matchDate": "2026-12-02T20:15:00Z",
+      "espnEventId": "401879217",
+      "sources": []
+    },
+    {
+      "competition": "premier-league",
+      "home": "Chelsea",
+      "away": "Crystal Palace",
+      "scoreHome": 2,
+      "scoreAway": 1,
+      "matchDate": "2026-12-02T19:30:00Z",
+      "espnEventId": "401879222",
+      "sources": []
+    },
+    {
+      "competition": "premier-league",
+      "home": "Hull City",
+      "away": "Nottingham Forest",
+      "scoreHome": 1,
+      "scoreAway": 1,
+      "matchDate": "2026-12-02T19:30:00Z",
+      "espnEventId": "401879220",
+      "sources": [
+        {
+          "kind": "youtube",
+          "ref": "eJiEXUTuH9M",
+          "label": "NBC Sports",
+          "official": true,
+          "durationSec": null,
+          "addedAt": "2026-12-02T23:56:57Z"
+        },
+        {
+          "kind": "youtube",
+          "ref": "7pXeu5nHobY",
+          "label": "Telemundo Deportes",
+          "official": false,
+          "durationSec": null,
+          "addedAt": "2026-12-02T23:56:58Z"
+        }
+      ]
+    },
+    {
+      "competition": "premier-league",
+      "home": "Liverpool",
+      "away": "Sunderland",
+      "scoreHome": 2,
+      "scoreAway": 1,
+      "matchDate": "2026-12-02T19:30:00Z",
+      "espnEventId": "401879219",
+      "sources": []
+    },
+    {
+      "competition": "premier-league",
+      "home": "Manchester City",
+      "away": "Leeds United",
+      "scoreHome": 2,
+      "scoreAway": 0,
+      "matchDate": "2026-12-02T19:30:00Z",
+      "espnEventId": "401879218",
+      "sources": []
+    },
+    {
+      "competition": "la-liga",
+      "home": "Real Sociedad",
+      "away": "Real Madrid",
+      "scoreHome": 0,
+      "scoreAway": 4,
+      "matchDate": "2026-12-02T18:00:00Z",
+      "espnEventId": "401882698",
+      "sources": [
+        {
+          "kind": "espn-mp4",
+          "ref": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1202/e19adbef-4fef-4d3d-bb92-6d8ec622e37a/e19adbef-4fef-4d3d-bb92-6d8ec622e37a.mp4",
+          "label": "ESPN",
+          "official": true,
+          "durationSec": 70,
+          "addedAt": "2026-12-02T23:57:38Z"
+        }
+      ]
+    },
     {
       "competition": "premier-league",
       "home": "Coventry City",
@@ -861,96 +1004,6 @@
       "scoreAway": 0,
       "matchDate": "2026-11-26T15:30:00Z",
       "espnEventId": "401915816",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Atlético Madrid",
-      "away": "Viking FK",
-      "scoreHome": 2,
-      "scoreAway": 0,
-      "matchDate": "2026-11-25T20:00:00Z",
-      "espnEventId": "401915291",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Club Brugge",
-      "away": "Liverpool",
-      "scoreHome": 0,
-      "scoreAway": 3,
-      "matchDate": "2026-11-25T20:00:00Z",
-      "espnEventId": "401915292",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Internazionale",
-      "away": "VfB Stuttgart",
-      "scoreHome": 2,
-      "scoreAway": 0,
-      "matchDate": "2026-11-25T20:00:00Z",
-      "espnEventId": "401915376",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Lille",
-      "away": "Bayern Munich",
-      "scoreHome": 2,
-      "scoreAway": 1,
-      "matchDate": "2026-11-25T20:00:00Z",
-      "espnEventId": "401915377",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Paris Saint-Germain",
-      "away": "AS Roma",
-      "scoreHome": 2,
-      "scoreAway": 2,
-      "matchDate": "2026-11-25T20:00:00Z",
-      "espnEventId": "401915374",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Shakhtar Donetsk",
-      "away": "Fenerbahce",
-      "scoreHome": 0,
-      "scoreAway": 1,
-      "matchDate": "2026-11-25T20:00:00Z",
-      "espnEventId": "401915375",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Sporting CP",
-      "away": "Manchester United",
-      "scoreHome": 2,
-      "scoreAway": 2,
-      "matchDate": "2026-11-25T20:00:00Z",
-      "espnEventId": "401915373",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Sabah FK",
-      "away": "Barcelona",
-      "scoreHome": 1,
-      "scoreAway": 4,
-      "matchDate": "2026-11-25T17:45:00Z",
-      "espnEventId": "401915378",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Slavia Prague",
-      "away": "Villarreal",
-      "scoreHome": 0,
-      "scoreAway": 1,
-      "matchDate": "2026-11-25T17:45:00Z",
-      "espnEventId": "401915293",
       "sources": []
     }
   ]
