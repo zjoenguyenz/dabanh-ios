@@ -952,7 +952,7 @@ private struct NuvioArtworkTile: View {
         ZStack {
             RoundedRectangle(cornerRadius: 10)
                 .fill(Color.white.opacity(0.08))
-            AsyncImage(url: entry.artworkURL) { phase in
+            DBCachedImage(url: entry.artworkURL, pointSize: 44) { phase in
                 switch phase {
                 case .success(let image):
                     image.resizable().scaledToFit()

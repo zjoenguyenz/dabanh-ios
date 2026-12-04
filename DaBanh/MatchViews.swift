@@ -1,4 +1,6 @@
 import SwiftUI
+import UIKit
+import ImageIO
 
 /// Accent green used across the UI (shared with ContentView).
 let accentGreen = Color(red: 0.13, green: 0.77, blue: 0.37)
@@ -444,7 +446,7 @@ struct LogoTile: View {
         ZStack {
             RoundedRectangle(cornerRadius: corner)
                 .fill(Color.white.opacity(0.08))
-            AsyncImage(url: channel.logoURL) { phase in
+            DBCachedImage(url: channel.logoURL, pointSize: size) { phase in
                 switch phase {
                 case .success(let image):
                     image.resizable().scaledToFit()
@@ -512,6 +514,126 @@ struct ENChannelRow: View {
     }
 }
 
+// MARK: - Crest / logo image cache (claude/opt, AUDIT A3)
+
+/// Session cache for crests and channel / artwork logos — the iOS
+/// counterpart of tvOS 1.3.5's TVImageCache. These views used bare
+/// AsyncImage, which keeps no decoded-image memory cache: every
+/// board re-render, poll revision and row recycle re-requested and
+/// re-decoded the same crest and painted its placeholder in
+/// between (the flicker). Now each (URL, size rung) is decoded once
+/// per launch, OFF the main thread, at the size the slot paints
+/// (ImageIO thumbnail, never upscaled: a 1000 px TheSportsDB badge
+/// in a 28 pt slot is no longer held as a 4 MB bitmap), and the
+/// bytes come through a session with a real URLCache, so a crest is
+/// normally downloaded once ever. Rendering is unchanged: callers
+/// keep their exact AsyncImagePhase switch.
+enum DBImageCache {
+    // NSCache is documented thread-safe; the instance is never
+    // replaced, only its contents change (same note as tvOS).
+    nonisolated(unsafe) static let cache: NSCache<NSString, UIImage> = {
+        let c = NSCache<NSString, UIImage>()
+        c.totalCostLimit = 48 * 1024 * 1024
+        return c
+    }()
+    static let session: URLSession = {
+        let config = URLSessionConfiguration.default
+        config.urlCache = URLCache(memoryCapacity: 8 * 1024 * 1024,
+                                   diskCapacity: 64 * 1024 * 1024)
+        return URLSession(configuration: config)
+    }()
+
+    /// Pixel rung for a slot: point size × display scale, rounded UP.
+    static func rung(points: CGFloat, scale: CGFloat) -> Int {
+        let px = Int((points * max(scale, 1)).rounded(.up))
+        for b in [64, 128, 192, 256, 384, 512, 768, 1024] where px <= b { return b }
+        return px
+    }
+
+    static func key(_ url: URL, _ rung: Int) -> NSString {
+        "\(url.absoluteString)|\(rung)" as NSString
+    }
+
+    static func cached(_ url: URL, rung: Int) -> UIImage? {
+        cache.object(forKey: key(url, rung))
+    }
+
+    static func load(_ url: URL, rung: Int) async -> UIImage? {
+        if let hit = cached(url, rung: rung) { return hit }
+        guard let (data, response) = try? await session.data(from: url) else { return nil }
+        if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
+            return nil
+        }
+        let image: UIImage
+        if let thumb = thumbnail(data, maxPixel: rung) {
+            image = thumb
+        } else if let plain = UIImage(data: data) {
+            // Formats ImageIO cannot thumbnail still load as before.
+            image = await plain.byPreparingForDisplay() ?? plain
+        } else {
+            return nil
+        }
+        let cost = image.cgImage.map { $0.bytesPerRow * $0.height } ?? 0
+        cache.setObject(image, forKey: key(url, rung), cost: cost)
+        return image
+    }
+
+    private static func thumbnail(_ data: Data, maxPixel: Int) -> UIImage? {
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceShouldCacheImmediately: true,
+            kCGImageSourceThumbnailMaxPixelSize: maxPixel
+        ]
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+              let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
+        else { return nil }
+        return UIImage(cgImage: cg)
+    }
+}
+
+private struct DBImageLoadFailed: Error {}
+
+/// Drop-in for `AsyncImage(url:) { phase in … }` backed by
+/// DBImageCache. The content closure receives the same
+/// AsyncImagePhase values (.empty while loading, .success when
+/// loaded, .failure on error), so each call site keeps its switch
+/// verbatim. A warm cache hit is read synchronously during the
+/// render, so a recycled row paints its crest in its first frame.
+struct DBCachedImage<Content: View>: View {
+    let url: URL?
+    /// The slot's largest painted side, in points (decode bound).
+    let pointSize: CGFloat
+    @ViewBuilder let content: (AsyncImagePhase) -> Content
+
+    @Environment(\.displayScale) private var displayScale
+    @State private var loaded: UIImage?
+    @State private var failed = false
+
+    private var rung: Int { DBImageCache.rung(points: pointSize, scale: displayScale) }
+
+    private var phase: AsyncImagePhase {
+        if let url, let image = loaded ?? DBImageCache.cached(url, rung: rung) {
+            return .success(Image(uiImage: image))
+        }
+        return failed ? .failure(DBImageLoadFailed()) : .empty
+    }
+
+    var body: some View {
+        content(phase)
+            .task(id: url.map { "\($0.absoluteString)|\(rung)" }) {
+                loaded = nil
+                failed = false
+                guard let url else { return }
+                if let image = await DBImageCache.load(url, rung: rung) {
+                    loaded = image
+                } else if !Task.isCancelled {
+                    failed = true
+                }
+            }
+    }
+}
+
 /// One team crest with a shield placeholder while loading / missing.
 struct CrestImg: View {
     let url: URL?
@@ -520,7 +642,7 @@ struct CrestImg: View {
     var body: some View {
         Group {
             if let url {
-                AsyncImage(url: url) { phase in
+                DBCachedImage(url: url, pointSize: size) { phase in
                     switch phase {
                     case .success(let image):
                         image.resizable().scaledToFit()
