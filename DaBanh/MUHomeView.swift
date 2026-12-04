@@ -359,7 +359,7 @@ struct MUHomeView: View {
     private var muCrest: some View {
         Group {
             if let url = Crests.url(forTeam: "Manchester United") {
-                AsyncImage(url: url) { phase in
+                DBCachedImage(url: url, pointSize: 40) { phase in
                     switch phase {
                     case .success(let image):
                         image.resizable().scaledToFit()
