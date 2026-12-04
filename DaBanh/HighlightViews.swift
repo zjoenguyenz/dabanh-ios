@@ -1322,7 +1322,7 @@ struct HighlightMP4View: UIViewControllerRepresentable {
         func playerViewController(_ playerViewController: AVPlayerViewController,
                                   willBeginFullScreenPresentationWithAnimationCoordinator coordinator: UIViewControllerTransitionCoordinator) {
             MainActor.assumeIsolated {
-                coordinator.animate(alongsideTransition: nil) { context in
+                _ = coordinator.animate(alongsideTransition: nil) { context in
                     guard !context.isCancelled else { return }
                     (playerViewController.delegate as? Coordinator)?.onNativeFullscreen(true)
                 }
@@ -1332,7 +1332,7 @@ struct HighlightMP4View: UIViewControllerRepresentable {
         func playerViewController(_ playerViewController: AVPlayerViewController,
                                   willEndFullScreenPresentationWithAnimationCoordinator coordinator: UIViewControllerTransitionCoordinator) {
             MainActor.assumeIsolated {
-                coordinator.animate(alongsideTransition: nil) { context in
+                _ = coordinator.animate(alongsideTransition: nil) { context in
                     guard !context.isCancelled else { return }
                     (playerViewController.delegate as? Coordinator)?.onNativeFullscreen(false)
                 }
@@ -1340,13 +1340,23 @@ struct HighlightMP4View: UIViewControllerRepresentable {
         }
 
         func watch(_ item: AVPlayerItem) {
-            statusObservation = item.observe(\.status, options: [.new]) { [weak self] item, _ in
-                if item.status == .failed { self?.report() }
+            // claude/opt (AUDIT C1): AVPlayerItem KVO may fire on any
+            // thread, and report() reads/writes `reported` and calls
+            // the SwiftUI onFail handler. Both callbacks now reach
+            // the coordinator through a Sendable weak reference and
+            // run report() on the main queue (the notification was
+            // already on .main; the KVO path hops there). Clears the
+            // two Swift 6 "non-Sendable self in @Sendable closure"
+            // warnings with the same behaviour on the main thread.
+            let ref = HLWeakCoordinator(self)
+            statusObservation = item.observe(\.status, options: [.new]) { item, _ in
+                guard item.status == .failed else { return }
+                DispatchQueue.main.async { ref.value?.report() }
             }
             failObserver = NotificationCenter.default.addObserver(
-                forName: .AVPlayerItemFailedToPlayToEndTime,
-                object: item, queue: .main) { [weak self] _ in
-                self?.report()
+                forName: AVPlayerItem.failedToPlayToEndTimeNotification,
+                object: item, queue: .main) { _ in
+                ref.value?.report()
             }
         }
 
@@ -1644,4 +1654,14 @@ struct HighlightWebPageView: UIViewRepresentable {
         uiView.stopLoading()
         uiView.navigationDelegate = nil
     }
+}
+
+
+/// claude/opt (AUDIT C1): a weak reference to the MP4 highlight
+/// coordinator that may cross into @Sendable observer closures. The
+/// coordinator itself is only ever touched on the main thread (the
+/// closures hop to .main before using it).
+private struct HLWeakCoordinator: @unchecked Sendable {
+    weak var value: HighlightMP4View.Coordinator?
+    init(_ value: HighlightMP4View.Coordinator) { self.value = value }
 }

@@ -907,6 +907,26 @@ final class PlaylistStore: ObservableObject {
         for ch in rawChannels + rawHotChannels where seen.insert(ch.url).inserted {
             if !Self.isFLV(ch.url) { pool.append(ch) }
         }
+        // claude/opt (AUDIT B1): forget verdicts and probe stamps
+        // for URLs the playlist no longer publishes. Signed URLs
+        // churn on every publish, so invalid-urls.json and the
+        // stamps file only grew; both are decoded at every launch.
+        // A dropped URL is invisible either way (it is not in the
+        // list), and if it ever comes back it is simply due and
+        // gets probed in this same pass. Skipped when the pool is
+        // empty so a failed fetch can never wipe the verdicts.
+        if !seen.isEmpty {
+            let hiddenBefore = invalidURLs.count
+            invalidURLs.formIntersection(seen)
+            let staleStamps = linkProbeStamps.keys.filter { !seen.contains($0) }
+            for url in staleStamps { linkProbeStamps[url] = nil }
+            if invalidURLs.count != hiddenBefore { saveInvalidSet() }
+            if !staleStamps.isEmpty { saveLinkProbeStamps() }
+            if invalidURLs.count != hiddenBefore || !staleStamps.isEmpty {
+                DiagLog.log("links", "link validation: pruned \(hiddenBefore - invalidURLs.count) stale hidden, "
+                            + "\(staleStamps.count) stale stamps")
+            }
+        }
         // FIX-141: only DUE channels are probed — no stamp yet,
         // or a stamp older than the 30 min TTL. Fresh channels
         // keep the verdict (and the hidden-set membership) their
@@ -952,6 +972,11 @@ final class PlaylistStore: ObservableObject {
         let config = URLSessionConfiguration.ephemeral
         config.timeoutIntervalForRequest = 8
         let session = URLSession(configuration: config)
+        // claude/opt (AUDIT B2): every probe is awaited inside this
+        // function, so the wave's session is released when it
+        // returns instead of living (with its delegate queue and
+        // connection pool) for the rest of the app run.
+        defer { session.finishTasksAndInvalidate() }
         var validNow: Set<String> = []
         var invalidNow: Set<String> = []
         let chunkSize = 20
