@@ -117,7 +117,7 @@ enum MUWallpapers {
     /// swap it in for this one. Returns true when the list changed.
     @MainActor
     static func refreshRemote() async -> Bool {
-        guard let (data, _) = try? await URLSession.shared.data(from: remoteURL),
+        guard let (data, _) = try? await oracleFirst("http://wallydata.duckdns.org:8080/wallpapers.json", URLRequest(url: remoteURL)),
               let fresh = decode(data),
               fresh != urls
         else { return false }
@@ -125,4 +125,21 @@ enum MUWallpapers {
         urls = fresh
         return true
     }
+}
+
+// MARK: - Oracle server first (2026-12-08)
+// The owner's Oracle server (wallydata.duckdns.org) is tried first with a
+// short timeout; any failure falls back to the original GitHub request
+// unchanged, so the app never ends up with less than before.
+fileprivate func oracleFirst(_ server: String, _ fallback: URLRequest) async throws -> (Data, URLResponse) {
+    if let url = URL(string: server) {
+        var req = URLRequest(url: url)
+        req.timeoutInterval = 8
+        req.cachePolicy = .reloadIgnoringLocalCacheData
+        if let (data, resp) = try? await URLSession.shared.data(for: req),
+           (resp as? HTTPURLResponse)?.statusCode == 200, !data.isEmpty {
+            return (data, resp)
+        }
+    }
+    return try await URLSession.shared.data(for: fallback)
 }

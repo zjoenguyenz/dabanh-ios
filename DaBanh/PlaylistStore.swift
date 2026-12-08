@@ -249,6 +249,9 @@ final class PlaylistStore: ObservableObject {
     /// good file — so this link is both fresher and harder to kill
     /// than the origin.
     static let backupPlaylistURL = URL(string: "https://raw.githubusercontent.com/zjoenguyenz/dabanh-playlist/main/tttt.m3u")!
+    /// The owner's Oracle server: same filtered publish as the GitHub
+    /// mirror; tried first in refresh(), GitHub is its fallback.
+    static let serverPlaylistURL = URL(string: "http://wallydata.duckdns.org:8080/dabanh.m3u")!
     /// group-title the mirror's scraper gives its hot rail.
     static let hotGroupName = "🔥 Hot"
     /// selectedLeague value meaning "the Hot tab" (league rawValues
@@ -663,7 +666,17 @@ final class PlaylistStore: ObservableObject {
         do {
             // GitHub mirror first (the primary since 2026-11-13): one
             // file carries the leagues, the extras and the Hot group.
-            let (data, parsed, text) = try await fetchPlaylist(from: Self.backupPlaylistURL)
+            // Oracle server first (2026-12-08, same filtered publish as the
+            // GitHub mirror, like the tvOS app's 1.7.11 cascade); on any
+            // server failure the GitHub mirror runs unchanged.
+            let seat: (Data, [Channel], String)
+            if let fromServer = try? await fetchPlaylist(from: Self.serverPlaylistURL) {
+                seat = fromServer
+            } else {
+                DiagLog.log("playlist", "server unreachable — github mirror used")
+                seat = try await fetchPlaylist(from: Self.backupPlaylistURL)
+            }
+            let (data, parsed, text) = seat
             noteMirrorEN(parsed)
             // Freshness gate (root cause measured 2026-11-13): a
             // REACHABLE mirror can still be hours stale — its stamp

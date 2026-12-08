@@ -319,7 +319,7 @@ final class HighlightStore: ObservableObject {
         isLoading = true
         defer { isLoading = false }
         do {
-            let (data, _) = try await URLSession.shared.data(from: Self.remoteURL)
+            let (data, _) = try await oracleFirst("http://wallydata.duckdns.org:8080/highlights.json", URLRequest(url: Self.remoteURL))
             guard let fresh = Self.decode(data) else {
                 DiagLog.log("highlight", "parse fail: remote highlights.json undecodable (\(data.count) bytes) — keeping current index")
                 return
@@ -353,4 +353,21 @@ final class HighlightStore: ObservableObject {
             .filter { group.contains($0.competition) && Self.isInWindow($0.matchDate, now: now) }
             .sorted { $0.matchDate > $1.matchDate }
     }
+}
+
+// MARK: - Oracle server first (2026-12-08)
+// The owner's Oracle server (wallydata.duckdns.org) is tried first with a
+// short timeout; any failure falls back to the original GitHub request
+// unchanged, so the app never ends up with less than before.
+fileprivate func oracleFirst(_ server: String, _ fallback: URLRequest) async throws -> (Data, URLResponse) {
+    if let url = URL(string: server) {
+        var req = URLRequest(url: url)
+        req.timeoutInterval = 8
+        req.cachePolicy = .reloadIgnoringLocalCacheData
+        if let (data, resp) = try? await URLSession.shared.data(for: req),
+           (resp as? HTTPURLResponse)?.statusCode == 200, !data.isEmpty {
+            return (data, resp)
+        }
+    }
+    return try await URLSession.shared.data(for: fallback)
 }
