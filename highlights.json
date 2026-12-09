@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T00:00:30Z",
+  "generatedAt": "2026-12-09T00:00:20Z",
   "matches": [
     {
       "competition": "la-liga",
@@ -684,33 +684,6 @@
           "official": true,
           "durationSec": 70,
           "addedAt": "2026-12-03T00:00:56Z"
-        }
-      ]
-    },
-    {
-      "competition": "premier-league",
-      "home": "Coventry City",
-      "away": "Ipswich Town",
-      "scoreHome": 2,
-      "scoreAway": 0,
-      "matchDate": "2026-12-01T20:00:00Z",
-      "espnEventId": "401879221",
-      "sources": [
-        {
-          "kind": "youtube",
-          "ref": "G797XqcXVoU",
-          "label": "NBC Sports",
-          "official": true,
-          "durationSec": null,
-          "addedAt": "2026-12-02T00:00:23Z"
-        },
-        {
-          "kind": "youtube",
-          "ref": "HnQxOOgApQs",
-          "label": "USA Sports",
-          "official": false,
-          "durationSec": null,
-          "addedAt": "2026-12-02T00:00:23Z"
         }
       ]
     }
