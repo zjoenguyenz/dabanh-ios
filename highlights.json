@@ -1,216 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-09T23:58:46Z",
+  "generatedAt": "2026-12-10T00:00:20Z",
   "matches": [
-    {
-      "competition": "champions-league",
-      "home": "Arsenal",
-      "away": "Real Madrid",
-      "scoreHome": 2,
-      "scoreAway": 4,
-      "matchDate": "2026-12-09T20:00:00Z",
-      "espnEventId": "401915367",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Borussia Dortmund",
-      "away": "Internazionale",
-      "scoreHome": 2,
-      "scoreAway": 1,
-      "matchDate": "2026-12-09T20:00:00Z",
-      "espnEventId": "401915368",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "LASK Linz",
-      "away": "Fenerbahce",
-      "scoreHome": 2,
-      "scoreAway": 2,
-      "matchDate": "2026-12-09T20:00:00Z",
-      "espnEventId": "401915281",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Lens",
-      "away": "Bodo/Glimt",
-      "scoreHome": 4,
-      "scoreAway": 0,
-      "matchDate": "2026-12-09T20:00:00Z",
-      "espnEventId": "401915370",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Liverpool",
-      "away": "FC Porto",
-      "scoreHome": 1,
-      "scoreAway": 2,
-      "matchDate": "2026-12-09T20:00:00Z",
-      "espnEventId": "401915369",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "PSV Eindhoven",
-      "away": "Atlético Madrid",
-      "scoreHome": 1,
-      "scoreAway": 1,
-      "matchDate": "2026-12-09T20:00:00Z",
-      "espnEventId": "401915366",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "VfB Stuttgart",
-      "away": "Lille",
-      "scoreHome": 0,
-      "scoreAway": 1,
-      "matchDate": "2026-12-09T20:00:00Z",
-      "espnEventId": "401915365",
-      "sources": []
-    },
-    {
-      "competition": "la-liga",
-      "home": "Rayo Vallecano",
-      "away": "Athletic Club",
-      "scoreHome": 0,
-      "scoreAway": 5,
-      "matchDate": "2026-12-09T19:00:00Z",
-      "espnEventId": "401882849",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Real Betis",
-      "away": "Como",
-      "scoreHome": 0,
-      "scoreAway": 0,
-      "matchDate": "2026-12-09T17:45:00Z",
-      "espnEventId": "401915283",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Slovan Bratislava",
-      "away": "Shakhtar Donetsk",
-      "scoreHome": 0,
-      "scoreAway": 3,
-      "matchDate": "2026-12-09T17:45:00Z",
-      "espnEventId": "401915282",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "AEK Athens",
-      "away": "Galatasaray",
-      "scoreHome": 3,
-      "scoreAway": 3,
-      "matchDate": "2026-12-08T20:00:00Z",
-      "espnEventId": "401915289",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "AS Roma",
-      "away": "Sporting CP",
-      "scoreHome": 0,
-      "scoreAway": 0,
-      "matchDate": "2026-12-08T20:00:00Z",
-      "espnEventId": "401915288",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Aston Villa",
-      "away": "Paris Saint-Germain",
-      "scoreHome": 1,
-      "scoreAway": 1,
-      "matchDate": "2026-12-08T20:00:00Z",
-      "espnEventId": "401915286",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Barcelona",
-      "away": "Manchester City",
-      "scoreHome": 2,
-      "scoreAway": 1,
-      "matchDate": "2026-12-08T20:00:00Z",
-      "espnEventId": "401915285",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Bayern Munich",
-      "away": "Slavia Prague",
-      "scoreHome": 3,
-      "scoreAway": 5,
-      "matchDate": "2026-12-08T20:00:00Z",
-      "espnEventId": "401915284",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Manchester United",
-      "away": "RB Leipzig",
-      "scoreHome": 1,
-      "scoreAway": 1,
-      "matchDate": "2026-12-08T20:00:00Z",
-      "espnEventId": "401915371",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Napoli",
-      "away": "Club Brugge",
-      "scoreHome": 2,
-      "scoreAway": 1,
-      "matchDate": "2026-12-08T20:00:00Z",
-      "espnEventId": "401915287",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Viking FK",
-      "away": "Feyenoord Rotterdam",
-      "scoreHome": 3,
-      "scoreAway": 2,
-      "matchDate": "2026-12-08T17:45:00Z",
-      "espnEventId": "401915290",
-      "sources": []
-    },
-    {
-      "competition": "champions-league",
-      "home": "Villarreal",
-      "away": "Sabah FK",
-      "scoreHome": 4,
-      "scoreAway": 2,
-      "matchDate": "2026-12-08T17:45:00Z",
-      "espnEventId": "401915372",
-      "sources": []
-    },
-    {
-      "competition": "la-liga",
-      "home": "Sevilla",
-      "away": "Málaga",
-      "scoreHome": 6,
-      "scoreAway": 1,
-      "matchDate": "2026-12-07T20:00:00Z",
-      "espnEventId": "401882778",
-      "sources": [
-        {
-          "kind": "espn-mp4",
-          "ref": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1207/949f100e-f8b6-41f0-8c0b-d39b45934153/949f100e-f8b6-41f0-8c0b-d39b45934153.mp4",
-          "label": "ESPN",
-          "official": true,
-          "durationSec": 71,
-          "addedAt": "2026-12-07T23:58:18Z"
-        }
-      ]
-    },
     {
       "competition": "la-liga",
       "home": "Atlético Madrid",
@@ -236,7 +27,7 @@
           "label": "ESPN",
           "official": true,
           "durationSec": 72,
-          "addedAt": "2026-12-06T23:58:01Z"
+          "addedAt": "2026-12-07T00:01:05Z"
         }
       ]
     },
@@ -255,7 +46,7 @@
           "label": "NBC Sports",
           "official": true,
           "durationSec": null,
-          "addedAt": "2026-12-06T23:57:09Z"
+          "addedAt": "2026-12-07T00:00:42Z"
         },
         {
           "kind": "youtube",
@@ -263,23 +54,7 @@
           "label": "USA Sports",
           "official": false,
           "durationSec": null,
-          "addedAt": "2026-12-06T23:57:11Z"
-        },
-        {
-          "kind": "youtube",
-          "ref": "c6hYU373wHQ",
-          "label": "MM Comps",
-          "official": false,
-          "durationSec": null,
-          "addedAt": "2026-12-07T23:57:23Z"
-        },
-        {
-          "kind": "youtube",
-          "ref": "8B_ivV8GEVU",
-          "label": "Arsenal",
-          "official": false,
-          "durationSec": null,
-          "addedAt": "2026-12-08T23:57:53Z"
+          "addedAt": "2026-12-07T00:00:42Z"
         }
       ]
     },
@@ -298,7 +73,7 @@
           "label": "ESPN",
           "official": true,
           "durationSec": 72,
-          "addedAt": "2026-12-06T23:57:59Z"
+          "addedAt": "2026-12-07T00:01:04Z"
         }
       ]
     },
@@ -317,7 +92,7 @@
           "label": "NBC Sports",
           "official": true,
           "durationSec": null,
-          "addedAt": "2026-12-06T23:56:55Z"
+          "addedAt": "2026-12-07T00:00:38Z"
         },
         {
           "kind": "youtube",
@@ -325,7 +100,7 @@
           "label": "Telemundo Deportes",
           "official": false,
           "durationSec": null,
-          "addedAt": "2026-12-06T23:56:58Z"
+          "addedAt": "2026-12-07T00:00:38Z"
         }
       ]
     },
@@ -344,23 +119,15 @@
           "label": "NBC Sports",
           "official": true,
           "durationSec": null,
-          "addedAt": "2026-12-06T23:57:03Z"
+          "addedAt": "2026-12-07T00:00:40Z"
         },
         {
           "kind": "youtube",
-          "ref": "2GB_zbDeDew",
-          "label": "Sunderland AFC",
+          "ref": "_BuOPn2hoWU",
+          "label": "FOX Deportes Centroamérica",
           "official": false,
           "durationSec": null,
-          "addedAt": "2026-12-06T23:57:04Z"
-        },
-        {
-          "kind": "youtube",
-          "ref": "ZqGbQwtpbtk",
-          "label": "Sunderland AFC",
-          "official": false,
-          "durationSec": null,
-          "addedAt": "2026-12-08T23:57:44Z"
+          "addedAt": "2026-12-07T00:00:40Z"
         }
       ]
     },
@@ -379,7 +146,7 @@
           "label": "ESPN",
           "official": true,
           "durationSec": 70,
-          "addedAt": "2026-12-06T23:57:57Z"
+          "addedAt": "2026-12-07T00:01:03Z"
         }
       ]
     },
@@ -408,7 +175,7 @@
           "label": "ESPN",
           "official": true,
           "durationSec": 72,
-          "addedAt": "2026-12-05T23:58:13Z"
+          "addedAt": "2026-12-06T00:01:01Z"
         }
       ]
     },
@@ -427,7 +194,7 @@
           "label": "NBC Sports",
           "official": true,
           "durationSec": null,
-          "addedAt": "2026-12-05T23:57:31Z"
+          "addedAt": "2026-12-06T00:00:47Z"
         },
         {
           "kind": "youtube",
@@ -435,7 +202,7 @@
           "label": "Nottingham Forest FC ",
           "official": false,
           "durationSec": null,
-          "addedAt": "2026-12-05T23:57:32Z"
+          "addedAt": "2026-12-06T00:00:47Z"
         }
       ]
     },
@@ -454,7 +221,7 @@
           "label": "ESPN",
           "official": true,
           "durationSec": 70,
-          "addedAt": "2026-12-05T23:58:11Z"
+          "addedAt": "2026-12-06T00:01:00Z"
         }
       ]
     },
@@ -473,7 +240,15 @@
           "label": "NBC Sports",
           "official": true,
           "durationSec": null,
-          "addedAt": "2026-12-05T23:57:20Z"
+          "addedAt": "2026-12-06T00:00:45Z"
+        },
+        {
+          "kind": "youtube",
+          "ref": "x5YZAQ8ROA4",
+          "label": "FOX Deportes Centroamérica",
+          "official": false,
+          "durationSec": null,
+          "addedAt": "2026-12-06T00:00:45Z"
         }
       ]
     },
@@ -492,7 +267,7 @@
           "label": "ESPN",
           "official": true,
           "durationSec": 66,
-          "addedAt": "2026-12-05T23:58:09Z"
+          "addedAt": "2026-12-06T00:00:59Z"
         }
       ]
     },
@@ -511,7 +286,7 @@
           "label": "NBC Sports",
           "official": true,
           "durationSec": null,
-          "addedAt": "2026-12-05T23:57:02Z"
+          "addedAt": "2026-12-06T00:00:38Z"
         },
         {
           "kind": "youtube",
@@ -519,7 +294,7 @@
           "label": "USA Sports",
           "official": false,
           "durationSec": null,
-          "addedAt": "2026-12-05T23:57:03Z"
+          "addedAt": "2026-12-06T00:00:38Z"
         }
       ]
     },
@@ -538,7 +313,7 @@
           "label": "NBC Sports",
           "official": true,
           "durationSec": null,
-          "addedAt": "2026-12-05T23:57:08Z"
+          "addedAt": "2026-12-06T00:00:40Z"
         },
         {
           "kind": "youtube",
@@ -546,15 +321,7 @@
           "label": "Aston Villa Football Club",
           "official": false,
           "durationSec": null,
-          "addedAt": "2026-12-05T23:57:09Z"
-        },
-        {
-          "kind": "youtube",
-          "ref": "fnPpx1Mszeg",
-          "label": "Crystal Palace FC",
-          "official": false,
-          "durationSec": null,
-          "addedAt": "2026-12-07T23:57:44Z"
+          "addedAt": "2026-12-06T00:00:41Z"
         }
       ]
     },
@@ -573,7 +340,7 @@
           "label": "NBC Sports",
           "official": true,
           "durationSec": null,
-          "addedAt": "2026-12-05T23:57:14Z"
+          "addedAt": "2026-12-06T00:00:43Z"
         },
         {
           "kind": "youtube",
@@ -581,7 +348,7 @@
           "label": "Leeds United Official",
           "official": false,
           "durationSec": null,
-          "addedAt": "2026-12-05T23:57:15Z"
+          "addedAt": "2026-12-06T00:00:43Z"
         }
       ]
     },
@@ -600,7 +367,7 @@
           "label": "ESPN",
           "official": true,
           "durationSec": 74,
-          "addedAt": "2026-12-05T23:58:07Z"
+          "addedAt": "2026-12-06T00:00:58Z"
         }
       ]
     },
@@ -619,7 +386,7 @@
           "label": "NBC Sports",
           "official": true,
           "durationSec": null,
-          "addedAt": "2026-12-05T23:56:56Z"
+          "addedAt": "2026-12-06T00:00:36Z"
         },
         {
           "kind": "youtube",
@@ -627,15 +394,7 @@
           "label": "Chelsea Football Club",
           "official": false,
           "durationSec": null,
-          "addedAt": "2026-12-05T23:56:57Z"
-        },
-        {
-          "kind": "youtube",
-          "ref": "UA3rj-xqeVg",
-          "label": "Chelsea Football Club",
-          "official": false,
-          "durationSec": null,
-          "addedAt": "2026-12-07T23:57:29Z"
+          "addedAt": "2026-12-06T00:00:36Z"
         }
       ]
     },
@@ -654,7 +413,7 @@
           "label": "ESPN",
           "official": true,
           "durationSec": 74,
-          "addedAt": "2026-12-04T23:58:03Z"
+          "addedAt": "2026-12-05T00:01:00Z"
         }
       ]
     },
@@ -669,11 +428,19 @@
       "sources": [
         {
           "kind": "youtube",
+          "ref": "V-Ebkhzh2n8",
+          "label": "NBC Sports",
+          "official": true,
+          "durationSec": null,
+          "addedAt": "2026-12-04T00:00:37Z"
+        },
+        {
+          "kind": "youtube",
           "ref": "ZkZsZdcxaas",
           "label": "USA Sports",
           "official": false,
           "durationSec": null,
-          "addedAt": "2026-12-03T23:57:08Z"
+          "addedAt": "2026-12-04T00:00:37Z"
         },
         {
           "kind": "youtube",
@@ -681,15 +448,7 @@
           "label": "Tottenham Hotspur",
           "official": false,
           "durationSec": null,
-          "addedAt": "2026-12-03T23:57:09Z"
-        },
-        {
-          "kind": "youtube",
-          "ref": "V-Ebkhzh2n8",
-          "label": "NBC Sports",
-          "official": true,
-          "durationSec": null,
-          "addedAt": "2026-12-04T23:57:00Z"
+          "addedAt": "2026-12-05T00:00:37Z"
         }
       ]
     }
